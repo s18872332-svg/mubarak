@@ -228,4 +228,7 @@ async function send(){const text=$('msg').value.trim(),province=$('prov').value;
   else if(r.error=='limit')toast('تم الوصول للحد اليومي من هذه الشبكة');else if(r.error=='exists')toast('أرسلت رسالتك من قبل');else toast('تعذر الإرسال، حاول مرة أخرى')}catch(e){toast('لا يوجد اتصال')}}
 async function delMine(){if(!confirm('حذف رسالتك؟'))return;await api('/api/message',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({dev})});$('msg').value='';toast('تم حذف رسالتك');await refresh();initWrite()}
 fit();loadImgs();api('/api/hello',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev})}).catch(()=>{});refresh();go('s1');
+<script>
+const _d0=draw;draw=function(){_d0();const t=Object.entries(ST.prov).sort((a,b)=>b[1]-a[1]);document.querySelectorAll('#pod .podbox').forEach((b,i)=>{b.style.display=t[i]?'':'none'})};
+</script>
 </script></body></html>
