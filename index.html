@@ -1,0 +1,235 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1a14"><title>مبارك يا بلدي</title>
+<script src="map.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b1a14;font-family:'Noto Kufi Arabic',Tahoma,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.scr{background:#0b1a14;display:none;position:relative;overflow:hidden;border-radius:14px}
+.scr.on{display:block;animation:fi .35s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.scr>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.o{position:absolute;color:#fff;font-weight:800;text-align:center;line-height:1;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 1px 2px #000a}
+.hit{position:absolute;cursor:pointer}
+/* header */
+.hd{position:absolute;top:0;left:0;right:0;height:calc(var(--u)*58);background:linear-gradient(#10261b,#0b1a14);display:flex;align-items:center;justify-content:center;border-bottom:1px solid #b8892f44;z-index:4}
+.hd .t{color:#fff;font-weight:800;font-size:calc(var(--u)*21)}
+.hd .bk{position:absolute;right:calc(var(--u)*14);top:50%;transform:translateY(-50%);color:#e8c869;font-size:calc(var(--u)*30);font-weight:800;cursor:pointer;line-height:1}
+.hd .ic{position:absolute;left:calc(var(--u)*14);top:50%;transform:translateY(-50%);width:calc(var(--u)*26);height:calc(var(--u)*26)}
+/* gold button */
+.gbtn{position:absolute;background:linear-gradient(#f7da7e,#d9a83e);color:#241a05;font-weight:800;font-size:calc(var(--u)*17);border-radius:calc(var(--u)*30);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);box-shadow:0 3px 10px #0007,inset 0 1px 0 #fff8;cursor:pointer;border:1px solid #b8892f}
+.gbtn svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}
+/* dark green card */
+.dc{background:rgba(12,28,20,.88);border:1px solid #b8892f66;border-radius:calc(var(--u)*14)}
+/* home counter cards */
+.c3{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);padding:calc(var(--u)*8) 0}
+.c3 svg{width:calc(var(--u)*26);height:calc(var(--u)*26)}
+.c3 .n{color:#fff;font-weight:800;font-size:calc(var(--u)*23);line-height:1}
+.c3 .l{color:#d9c98f;font-weight:700;font-size:calc(var(--u)*12)}
+/* province pins on home map */
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2}
+.pin .dot{width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;background:radial-gradient(circle,#ffe9a8 15%,#f5b73e 55%,#f5b73e00 75%);box-shadow:0 0 calc(var(--u)*10) calc(var(--u)*4) #f5b73e88}
+.pin .nm{background:#0d1c14ee;color:#fff;font-weight:700;font-size:calc(var(--u)*11.5);border-radius:calc(var(--u)*8);padding:calc(var(--u)*2) calc(var(--u)*7);margin-top:calc(var(--u)*4);border:1px solid #b8892f55;white-space:nowrap}
+.pin .cn{background:#0d1c14ee;color:#f6d77a;font-weight:800;font-size:calc(var(--u)*11);border-radius:calc(var(--u)*8);padding:0 calc(var(--u)*7);margin-top:calc(var(--u)*2);border:1px solid #b8892f44}
+/* bottom nav */
+.nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*84);background:#0a1710f2;border-top:1px solid #b8892f55;display:flex;z-index:4}
+.nav .ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);color:#8b967f;cursor:pointer}
+  .nav .ni svg{width:calc(var(--u)*23);height:calc(var(--u)*23)}
+.nav .ni span{font-size:calc(var(--u)*10.5);font-weight:700}
+.nav .ni.on{color:#f6d77a}
+/* cream card (write/list) */
+.cc{position:absolute;background:#fdf7ec;border:1px solid #d9c08a;border-radius:calc(var(--u)*14);box-shadow:0 2px 8px #0004}
+/* hearts on map screen */
+.heart{position:absolute;width:calc(var(--u)*26);height:calc(var(--u)*30);transform:translate(-50%,-90%);cursor:pointer;animation:pop .5s both;filter:drop-shadow(0 0 4px #ff9a2a);z-index:3}
+@keyframes pop{from{transform:translate(-50%,-90%) scale(0)}to{transform:translate(-50%,-90%) scale(1)}}
+.bub{position:absolute;width:calc(var(--u)*196);background:#fcf4ec;border:1px solid #d6be8c;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);display:none;gap:calc(var(--u)*8);color:#2b1a08;z-index:6;box-shadow:0 4px 14px #0008}
+.bub img,.th{width:calc(var(--u)*56);height:calc(var(--u)*56);border-radius:calc(var(--u)*10);object-fit:cover;flex:none;background:linear-gradient(#e8c869,#b8892f)}
+.card{position:absolute;background:#fcf4ec;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);display:flex;gap:calc(var(--u)*10);color:#2b1a08;box-shadow:0 1px 3px #0003}
+select,textarea{font-family:inherit}
+textarea{position:absolute;background:transparent;border:0;outline:0;resize:none;color:#2b1a08;text-align:right;direction:rtl}
+select{position:absolute;opacity:0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#12261c;color:#f6d77a;border:1px solid #b8892f;padding:10px 18px;border-radius:20px;font-size:14px;display:none;z-index:9;max-width:90%}
+.list{position:absolute;overflow-y:auto;scrollbar-width:none}.list::-webkit-scrollbar{display:none}
+/* map bottom card */
+.mcard{position:absolute;background:#fdf7ecf2;border:1px solid #d9c08a;border-radius:calc(var(--u)*14);box-shadow:0 3px 10px #0006;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*8) calc(var(--u)*10);z-index:4}
+.mcard .r{display:flex;align-items:center;gap:calc(var(--u)*6);color:#2b1a08;font-weight:700;font-size:calc(var(--u)*13)}
+.mcard .r svg{width:calc(var(--u)*18);height:calc(var(--u)*20)}
+.mcard .n{color:#111;font-weight:800;font-size:calc(var(--u)*26);line-height:1.2}
+/* zoom circles */
+.zm{position:absolute;width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:50%;background:#0d1c14d9;color:#f6d77a;font-size:calc(var(--u)*22);font-weight:800;display:flex;align-items:center;justify-content:center;border:1px solid #b8892f66;z-index:4}
+/* stats */
+.banner{position:absolute;background:linear-gradient(#f7da7e,#d9a83e);border-radius:calc(var(--u)*12);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);color:#241a05;font-weight:800;font-size:calc(var(--u)*16);border:1px solid #b8892f;box-shadow:0 2px 8px #0005}
+.banner svg{width:calc(var(--u)*16);height:calc(var(--u)*18)}
+.scard{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
+.scard svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+.scard .n{color:#fff;font-weight:800;font-size:calc(var(--u)*24);line-height:1}
+.scard .l{color:#d9c98f;font-weight:700;font-size:calc(var(--u)*13)}
+.podbox{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding-top:calc(var(--u)*8)}
+.podbox .medal{position:absolute;top:calc(var(--u)*-10);right:calc(var(--u)*-6);width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;color:#241a05;font-weight:800;font-size:calc(var(--u)*13);display:flex;align-items:center;justify-content:center;border:2px solid #fff8;box-shadow:0 2px 4px #0006}
+  .podbox img{width:calc(var(--u)*62);height:calc(var(--u)*50);border-radius:calc(var(--u)*8);object-fit:cover}
+.podbox .ph{width:calc(var(--u)*62);height:calc(var(--u)*50);border-radius:calc(var(--u)*8);background:linear-gradient(#e8c869,#8a6a22)}
+.podbox .pname{color:#fff;font-weight:700;font-size:calc(var(--u)*12)}
+.podbox .pcount{color:#f6d77a;font-weight:800;font-size:calc(var(--u)*16)}
+.strip{position:absolute;left:0;right:0;bottom:0;width:100%;object-fit:cover;pointer-events:none}
+</style></head><body>
+<div id="app">
+<!-- 1 splash -->
+<div class="scr" id="s1" data-w="399" data-h="748"><img class="bg" data-k="b1">
+ <div class="hit" style="left:calc(var(--u)*94);top:calc(var(--u)*673);width:calc(var(--u)*216);height:calc(var(--u)*55)" onclick="go('s2')"></div></div>
+<!-- 2 home -->
+<div class="scr" id="s2" data-w="408" data-h="748" style="background:linear-gradient(#0e2319 0%,#0b1a14 60%)">
+ <img src="" data-k="hmp" onclick="go('s4')" style="position:absolute;left:0;top:calc(var(--u)*218);width:calc(var(--u)*408);height:calc(var(--u)*408);object-fit:cover;cursor:pointer;-webkit-mask-image:linear-gradient(#0000,#000 12%);mask-image:linear-gradient(#0000,#000 12%)">
+ <div class="hd" style="background:transparent;border-bottom:0">
+  <div class="t" style="display:flex;align-items:center;gap:calc(var(--u)*8)"><svg viewBox="0 0 30 20" style="height:calc(var(--u)*20);border-radius:calc(var(--u)*3)"><rect width="30" height="6.67" fill="#007a3d"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.34" width="30" height="6.66" fill="#000"/><path d="M0-2.7.63-.88 2.57-.83 1.03.34 1.59 2.19 0 1.1-1.59 2.19-1.03.34-2.57-.83-.63-.88Z" fill="#ce1126" transform="translate(7.5 10)"/><path d="M0-2.7.63-.88 2.57-.83 1.03.34 1.59 2.19 0 1.1-1.59 2.19-1.03.34-2.57-.83-.63-.88Z" fill="#ce1126" transform="translate(15 10)"/><path d="M0-2.7.63-.88 2.57-.83 1.03.34 1.59 2.19 0 1.1-1.59 2.19-1.03.34-2.57-.83-.63-.88Z" fill="#ce1126" transform="translate(22.5 10)"/></svg>مبارك يا بلدي</div>
+  <div class="bk" style="cursor:default"><svg viewBox="0 0 24 24" width="26" height="26" style="width:calc(var(--u)*24);height:calc(var(--u)*24)"><path d="M4 6h16M4 12h16M4 18h16" stroke="#e8c869" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 0 0-6-6Z" fill="none" stroke="#e8c869" stroke-width="1.8"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="#e8c869" stroke-width="1.8"/></svg></div>
+ </div>
+ <div class="o" style="left:50%;top:calc(var(--u)*66);font-size:calc(var(--u)*10);color:#e5322d;letter-spacing:calc(var(--u)*4)">★★★</div>
+ <div class="o" style="left:50%;top:calc(var(--u)*92);font-size:calc(var(--u)*15);font-weight:700">♡ سورية .. دائماً أجمل</div>
+ <div class="dc c3" style="left:calc(var(--u)*19);top:calc(var(--u)*112);width:calc(var(--u)*118);height:calc(var(--u)*92)">
+ <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2" fill="#e8c869"/><circle cx="16.5" cy="9" r="2.6" fill="#e8c869"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5Z" fill="#e8c869"/><path d="M14.5 19c.2-2.4 1.8-4 4-4 2 0 3.3 1.4 3.3 4Z" fill="#e8c869"/></svg>
+  <div class="n" id="c2a">0</div><div class="l">مهنئ</div></div>
+ <div class="dc c3" style="left:calc(var(--u)*145);top:calc(var(--u)*112);width:calc(var(--u)*118);height:calc(var(--u)*92)">
+  <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" fill="none" stroke="#e8c869" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#e8c869"/></svg>
+  <div class="n" id="c2b">0</div><div class="l">محافظة</div></div>
+ <div class="dc c3" style="left:calc(var(--u)*271);top:calc(var(--u)*112);width:calc(var(--u)*118);height:calc(var(--u)*92)">
+   <svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4Z" fill="none" stroke="#e8c869" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.3" fill="#e8c869"/><circle cx="13" cy="10" r="1.3" fill="#e8c869"/></svg>
+  <div class="n" id="c2c">0</div><div class="l">رسالة</div></div>
+ <div id="pins2"></div>
+ <div style="position:absolute;right:calc(var(--u)*14);top:calc(var(--u)*545);max-width:calc(var(--u)*170);background:#fdf7ecf2;border:1px solid #d9c08a;border-radius:calc(var(--u)*14);padding:calc(var(--u)*9) calc(var(--u)*12);color:#2b1a08;font-weight:700;font-size:calc(var(--u)*13.5);line-height:1.7;text-align:center;box-shadow:0 3px 10px #0006;z-index:3">معاً نعيد لسورية<br>بريق الأمل <svg viewBox="0 0 26 30" style="width:calc(var(--u)*13);height:calc(var(--u)*15);vertical-align:-2px"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#e5322d"/></svg></div>
+ <div class="gbtn" style="left:calc(var(--u)*89);top:calc(var(--u)*612);width:calc(var(--u)*230);height:calc(var(--u)*54)" onclick="go('s3')">
+  <svg viewBox="0 0 24 24"><path d="M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16Z" fill="none" stroke="#241a05" stroke-width="2" stroke-linejoin="round"/></svg>اكتب رسالتك</div>
+ <div class="nav">
+  <div class="ni on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-6v-5h-4v5H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>الرئيسية</span></div>
+  <div class="ni" onclick="go('s6')"><svg viewBox="0 0 24 24"><path d="M6 20v-7M12 20V6M18 20v-11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>الإحصائيات</span></div>
+  <div class="ni" onclick="go('s5')"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>أجمل الرسائل</span></div>
+  <div class="ni" onclick="go('s4')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>الإعدادات</span></div>
+ </div>
+</div>
+<!-- 3 write -->
+<div class="scr" id="s3" data-w="397" data-h="748" style="background:linear-gradient(#0e2319,#0b1a14 70%)">
+ <img class="strip" data-k="st3" style="height:calc(var(--u)*98)">
+ <div class="hd"><div class="t">اكتب رسالتك</div><div class="bk" onclick="go('s2')">‹</div>
+<div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16Z" fill="none" stroke="#e8c869" stroke-width="2" stroke-linejoin="round"/></svg></div></div>
+ <div class="cc" style="left:calc(var(--u)*20);top:calc(var(--u)*140);width:calc(var(--u)*357);height:calc(var(--u)*80)">
+  <div style="position:absolute;top:calc(var(--u)*-13);right:calc(var(--u)*14);background:#0d1c14;color:#f6d77a;font-size:calc(var(--u)*11);font-weight:700;border-radius:calc(var(--u)*8);padding:calc(var(--u)*2) calc(var(--u)*8);border:1px solid #b8892f66">اختر محافظتك</div>
+  <div class="o" id="provName" style="right:calc(var(--u)*16);left:auto;transform:translate(0,-50%);top:50%;color:#2b1a08;font-size:calc(var(--u)*18);text-shadow:none">دمشق</div>
+  <div style="position:absolute;left:calc(var(--u)*140);top:50%;transform:translateY(-50%);color:#8a6a22;font-size:calc(var(--u)*16)">˅</div>
+  <img id="provImg" class="th" style="position:absolute;left:calc(var(--u)*10);top:calc(var(--u)*9);width:calc(var(--u)*122);height:calc(var(--u)*62);border-radius:calc(var(--u)*10)">
+ </div>
+ <select id="prov" style="left:calc(var(--u)*20);top:calc(var(--u)*140);width:calc(var(--u)*357);height:calc(var(--u)*80)" onchange="provChange()"></select>
+ <div class="cc" style="left:calc(var(--u)*20);top:calc(var(--u)*240);width:calc(var(--u)*357);height:calc(var(--u)*178)">
+  <div style="position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*14);color:#8a6a22;font-size:calc(var(--u)*12.5);font-weight:700">اكتب رسالتك أو أمنيتك 🖊</div>
+  <textarea id="msg" maxlength="100" placeholder="اكتب رسالتك هنا" style="left:calc(var(--u)*12);top:calc(var(--u)*40);width:calc(var(--u)*333);height:calc(var(--u)*126);font-size:calc(var(--u)*16);line-height:1.8" oninput="cnt()"></textarea>
+ </div>
+ <div class="o" id="cnt" style="left:calc(var(--u)*24);top:calc(var(--u)*436);transform:translate(0,-50%);color:#d9c98f;font-size:calc(var(--u)*13);text-shadow:none;direction:ltr">0 / 100</div>
+ <div class="gbtn" style="left:calc(var(--u)*20);top:calc(var(--u)*460);width:calc(var(--u)*357);height:calc(var(--u)*56);background:linear-gradient(#3f9e4d,#1f6b2e);color:#fff;border-color:#2e7d32" onclick="send()">
+  إرسال رسالتك<svg viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-2.5-7.5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+ <div id="mineBox" style="display:none;position:absolute;left:calc(var(--u)*22);right:calc(var(--u)*22);top:calc(var(--u)*532);text-align:center;font-size:calc(var(--u)*13);color:#d9c98f;font-weight:700">لقد أرسلت رسالتك. اضغط إرسال لتعديلها، أو <span onclick="delMine()" style="text-decoration:underline;color:#ff8a80">احذفها</span></div>
+</div>
+<!-- 4 map -->
+<div class="scr" id="s4" data-w="412" data-h="539">
+ <img class="bg" data-k="mcl">
+ <div class="hd"><div class="t">الرسائل على الخريطة</div><div class="bk" onclick="go('s2')">‹</div>
+  <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Zm0 0v14M15 6v14" fill="none" stroke="#e8c869" stroke-width="1.8" stroke-linejoin="round"/></svg></div></div>
+ <div id="hearts"></div>
+ <div class="bub" id="bub"><img id="bImg"><div style="flex:1;min-width:0"><div id="bProv" style="font-weight:800;font-size:calc(var(--u)*15)"></div><div id="bTxt" style="font-size:calc(var(--u)*13);font-weight:500;margin-top:calc(var(--u)*5);line-height:1.5;word-break:break-word"></div></div></div>
+ <div class="mcard" style="left:calc(var(--u)*96);top:calc(var(--u)*384);width:calc(var(--u)*220)">
+<div class="r"><svg viewBox="0 0 26 30"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#e5322d"/></svg><span id="cardT">عدد المهنئين في دمشق</span></div>
+  <div class="n" id="cardN">0</div></div>
+ <div class="zm" style="left:calc(var(--u)*360);top:calc(var(--u)*352)">+</div>
+ <div class="zm" style="left:calc(var(--u)*360);top:calc(var(--u)*398)">−</div>
+ <div class="gbtn" style="left:calc(var(--u)*83);top:calc(var(--u)*472);width:calc(var(--u)*246);height:calc(var(--u)*54)" onclick="go('s5')">
+  <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" stroke="#241a05" stroke-width="2.4" stroke-linecap="round"/></svg>عرض جميع الرسائل</div>
+</div>
+<!-- 5 best -->
+<div class="scr" id="s5" data-w="387" data-h="539" style="background:linear-gradient(#f3e9d4,#efe3c8)">
+ <div class="hd"><div class="t">أجمل الرسائل</div><div class="bk" onclick="go('s2')">‹</div>
+  <div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z" fill="#e8c869"/></svg></div></div>
+ <div class="list" id="list5" style="left:calc(var(--u)*14);top:calc(var(--u)*70);width:calc(var(--u)*356);height:calc(var(--u)*388)"></div>
+ <div class="gbtn" style="left:calc(var(--u)*78);top:calc(var(--u)*470);width:calc(var(--u)*230);height:calc(var(--u)*54)" onclick="go('s3')">
+   اكتب رسالتك أيضاً<svg viewBox="0 0 26 30" style="width:calc(var(--u)*15);height:calc(var(--u)*17)"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#7a1d1d"/></svg></div>
+</div>
+<!-- 6 stats -->
+<div class="scr" id="s6" data-w="401" data-h="539" style="background:linear-gradient(#0e2319,#0b1a14 65%)">
+ <img class="strip" data-k="st6" style="height:calc(var(--u)*99)">
+ <div class="hd"><div class="t">الإحصائيات</div><div class="bk" onclick="go('s2')">‹</div>
+  <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 20v-7M12 20V6M18 20v-11" stroke="#e8c869" stroke-width="2.6" stroke-linecap="round"/></svg></div></div>
+ <div class="banner" style="left:calc(var(--u)*14);top:calc(var(--u)*70);width:calc(var(--u)*373);height:calc(var(--u)*46)">
+  <svg viewBox="0 0 26 30"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#7a1d1d"/></svg>معاً .. نحتفل بسورية<svg viewBox="0 0 26 30"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#7a1d1d"/></svg></div>
+ <div class="dc scard" style="left:calc(var(--u)*14);top:calc(var(--u)*128);width:calc(var(--u)*180);height:calc(var(--u)*96)">
+  <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2" fill="#4caf50"/><circle cx="16.5" cy="9" r="2.6" fill="#4caf50"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5Z" fill="#4caf50"/><path d="M14.5 19c.2-2.4 1.8-4 4-4 2 0 3.3 1.4 3.3 4Z" fill="#4caf50"/></svg>
+  <div class="n" id="c6a">0</div><div class="l">مهنئ</div></div>
+ <div class="dc scard" style="left:calc(var(--u)*207);top:calc(var(--u)*128);width:calc(var(--u)*180);height:calc(var(--u)*96)">
+  <svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4Z" fill="none" stroke="#4caf50" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.3" fill="#4caf50"/><circle cx="13" cy="10" r="1.3" fill="#4caf50"/></svg>
+  <div class="n" id="c6b">0</div><div class="l">رسالة</div></div>
+ <div class="o" style="left:50%;top:calc(var(--u)*248);font-size:calc(var(--u)*15);color:#f6d77a">أكثر المحافظات تهنئة</div>
+ <div id="pod"></div>
+</div>
+</div><div id="toast"></div>
+<script>
+const API='https://mubarak-api.sweets-subhi.workers.dev';
+const PROV=['دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس','إدلب','درعا','السويداء','القنيطرة','دير الزور','الرقة','الحسكة'];
+const IMGN={'دمشق':'dam','حلب':'alp','حماة':'ham','إدلب':'idl','حمص':'hom'};const MP=window.MAP||{};const fu=k=>MP[k]||k+'.jpg';
+const IMG=new Proxy({},{get:(_,p)=>IMGN[p]&&fu(IMGN[p])});
+function loadImgs(){document.querySelectorAll('img[data-k]').forEach(i=>{i.src=fu(i.dataset.k)})}
+const MAP={'الحسكة':[293,173],'حلب':[106,188],'الرقة':[203,201],'إدلب':[80,203],'دير الزور':[263,234],'حماة':[87,245],'حمص':[84,267],'اللاذقية':[37,225],'طرطوس':[42,258],'دمشق':[63,332],'ريف دمشق':[76,327],'السويداء':[77,375],'درعا':[53,379],'القنيطرة':[38,352]};
+const PINS2={'الحسكة':[293,332],'حلب':[102,347],'الرقة':[201,360],'إدلب':[76,361],'دير الزور':[262,393],'اللاذقية':[28,375],'حمص':[86,429],'طرطوس':[46,431],'دمشق':[55,491],'درعا':[38,553],'السويداء':[90,547]};
+let dev=localStorage.getItem('mb_dev');if(!dev){dev=([...crypto.getRandomValues(new Uint8Array(20))].map(x=>x.toString(16).padStart(2,'0')).join(''));localStorage.setItem('mb_dev',dev)}
+let ST={messages:0,visitors:0,provinces:0,prov:{},mine:null},MSGS=[],cur='s1',selProv='دمشق';
+const $=id=>document.getElementById(id);
+const fmt=n=>(+n).toLocaleString('en-US');
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3000)}
+  function fit(){document.querySelectorAll('.scr').forEach(s=>{const w=+s.dataset.w,h=+s.dataset.h;const k=Math.min(innerWidth/w,innerHeight/h,1.6);s.style.width=w*k+'px';s.style.height=h*k+'px';s.style.setProperty('--u',k+'px')})}
+addEventListener('resize',fit);
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');cur=id;if(id=='s3')initWrite();if(id=='s2'||id=='s6'||id=='s4'||id=='s5')refresh()}
+async function api(p,o){const r=await fetch(API+p,o);return r.json()}
+async function refresh(){
+ try{const [s,m]=await Promise.all([api('/api/state?dev='+dev),api('/api/messages?limit=200')]);ST=s;MSGS=m.items;draw()}catch(e){}}
+function ago(ts){const m=Math.max(1,Math.floor((Date.now()-ts)/60000));
+ if(m<2)return'منذ دقيقة';if(m==2)return'منذ دقيقتين';if(m<11)return'منذ '+m+' دقائق';if(m<60)return'منذ '+m+' دقيقة';
+ const h=Math.floor(m/60);if(h==1)return'منذ ساعة';if(h==2)return'منذ ساعتين';if(h<11)return'منذ '+h+' ساعات';if(h<24)return'منذ '+h+' ساعة';
+ const d=Math.floor(h/24);if(d==1)return'منذ يوم';if(d==2)return'منذ يومين';if(d<11)return'منذ '+d+' أيام';return'منذ '+d+' يوم'}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEART='<svg viewBox="0 0 26 30"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#e5322d" stroke="#fff" stroke-width="2"/></svg>';
+const HSM='<svg width="16" height="16" viewBox="0 0 26 30" style="vertical-align:-2px"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#e5322d"/></svg>';
+function thumb(p,c){return IMG[p]?`<img class="${c||'th'}" src="${IMG[p]}">`:`<div class="${c||'th'}"></div>`}
+function draw(){
+ $('c2a').textContent=fmt(ST.visitors);$('c2b').textContent=fmt(ST.provinces);$('c2c').textContent=fmt(ST.messages);
+ $('c6a').textContent=fmt(ST.visitors);$('c6b').textContent=fmt(ST.messages);
+let h='';for(const p in PINS2){const [x,y]=PINS2[p];h+=`<div class="pin" style="left:calc(var(--u)*${x});top:calc(var(--u)*${y})" onclick="selProv='${p}';go('s4')"><div class="dot"></div><div class="nm">${p}</div><div class="cn">${fmt(ST.prov[p]||0)}</div></div>`}$('pins2').innerHTML=h;
+ // map hearts
+ h='';MSGS.slice(0,80).forEach(m=>{const c=MAP[m.province];if(!c)return;const a=(m.id*2654435761%360)*Math.PI/180,r=(m.id*40503%26)+4;const x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r*.8;
+  h+=`<div class="heart" style="left:calc(var(--u)*${x.toFixed(1)});top:calc(var(--u)*${y.toFixed(1)})" onclick="showB(${m.id},${x.toFixed(1)},${y.toFixed(1)})">${HEART}</div>`});$('hearts').innerHTML=h;
+ $('cardT').textContent='عدد المهنئين في '+selProv;$('cardN').textContent=fmt(ST.prov[selProv]||0);
+ // best list
+ $('list5').innerHTML=MSGS.length?MSGS.map(m=>`<div class="card" style="position:relative;margin-bottom:calc(var(--u)*8);min-height:calc(var(--u)*96);border:1px solid #d9c08a">${thumb(m.province,'th').replace('class="th"','class="th" style="width:calc(var(--u)*72);height:calc(var(--u)*78)"')}<div style="flex:1;min-width:0;display:flex;flex-direction:column"><div style="font-weight:800;font-size:calc(var(--u)*14)">من ${esc(m.province)}</div><div style="font-size:calc(var(--u)*14);margin-top:calc(var(--u)*6);font-weight:500;line-height:1.5;word-break:break-word">${esc(m.text)} ${HSM}</div><div style="font-size:calc(var(--u)*11);color:#777;margin-top:auto;font-weight:500">${ago(m.ts)}</div></div></div>`).join(''):`<div style="text-align:center;padding-top:calc(var(--u)*90);color:#6b5a38;font-weight:700;font-size:calc(var(--u)*17);line-height:2">لا توجد رسائل بعد<br><span style="font-size:calc(var(--u)*13);font-weight:500">كن أول من يكتب تهنئة لسورية</span></div>`;
+ // podium
+  const top=Object.entries(ST.prov).sort((a,b)=>b[1]-a[1]).slice(0,3);const cx=[75,200,326];const med=['linear-gradient(#ffe9a8,#d9a83e)','linear-gradient(#f5f7f7,#9fb2b8)','linear-gradient(#f0b27a,#a8642c)'];
+ h='';[0,1,2].forEach(i=>{const t=top[i],x=cx[i];
+  h+=`<div class="dc podbox" style="left:calc(var(--u)*${x-57});top:calc(var(--u)*270);width:calc(var(--u)*115);height:calc(var(--u)*128)"><div class="medal" style="background:${med[i]}">${i+1}</div>`+
+  (t?(IMG[t[0]]?`<img src="${IMG[t[0]]}">`:`<div class="ph"></div>`)+`<div class="pname">${esc(t[0])}</div><div class="pcount">${fmt(t[1])}</div>`:`<div class="ph"></div><div class="pname">—</div><div class="pcount">0</div>`)+`</div>`});$('pod').innerHTML=h}
+function showB(id,x,y){const m=MSGS.find(q=>q.id==id);if(!m)return;selProv=m.province;$('cardT').textContent='عدد المهنئين في '+selProv;$('cardN').textContent=fmt(ST.prov[selProv]||0);
+ const b=$('bub');b.style.display='flex';$('bProv').textContent=m.province;$('bTxt').textContent=m.text;
+ const im=$('bImg');if(IMG[m.province]){im.src=IMG[m.province];im.style.visibility='visible'}else im.style.visibility='hidden';
+ const k=parseFloat($('s4').style.getPropertyValue('--u'));const W=196;let l=Math.min(Math.max(x-W/2,8),412-W-8),t=Math.max(y-100,64);b.style.left=l*k+'px';b.style.top=t*k+'px'}
+$('s4').addEventListener('click',e=>{if(!e.target.closest('.heart')&&!e.target.closest('.bub'))$('bub').style.display='none'});
+// write
+function cnt(){$('cnt').textContent=$('msg').value.length+' / 100'}
+function provChange(){const p=$('prov').value;$('provName').textContent=p;setImg(p)}
+function setImg(p){const i=$('provImg');if(IMG[p]){i.src=IMG[p];i.style.visibility='visible'}else{i.removeAttribute('src');i.style.visibility='visible';i.style.background='linear-gradient(135deg,#e8c869,#8a6a22)'}}
+function initWrite(){const s=$('prov');if(!s.options.length)s.innerHTML=PROV.map(p=>`<option>${p}</option>`).join('');
+ if(ST.mine){s.value=ST.mine.province;$('msg').value=ST.mine.text;$('mineBox').style.display='block'}else{$('mineBox').style.display='none'}provChange();cnt()}
+async function send(){const text=$('msg').value.trim(),province=$('prov').value;if(text.length<2)return toast('اكتب رسالتك أولاً');
+ try{const r=await api('/api/message',{method:ST.mine?'PUT':'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev,province,text})});
+  if(r.ok){toast(ST.mine?'تم تعديل رسالتك':'وصلت رسالتك، شكراً لك');selProv=province;await refresh();go('s4')}
+  else if(r.error=='limit')toast('تم الوصول للحد اليومي من هذه الشبكة');else if(r.error=='exists')toast('أرسلت رسالتك من قبل');else toast('تعذر الإرسال، حاول مرة أخرى')}catch(e){toast('لا يوجد اتصال')}}
+async function delMine(){if(!confirm('حذف رسالتك؟'))return;await api('/api/message',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({dev})});$('msg').value='';toast('تم حذف رسالتك');await refresh();initWrite()}
+fit();loadImgs();api('/api/hello',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev})}).catch(()=>{});refresh();go('s1');
+</script>
+<script>
+const _d0=draw;draw=function(){_d0();const t=Object.entries(ST.prov).sort((a,b)=>b[1]-a[1]);document.querySelectorAll('#pod .podbox').forEach((b,i)=>{b.style.display=t[i]?'':'none'})};
+</script>
+</body></html>  
