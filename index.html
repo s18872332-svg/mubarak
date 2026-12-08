@@ -1,0 +1,136 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1a14"><title>مبارك يا بلدي</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b1a14;font-family:'Noto Kufi Arabic',Tahoma,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.scr{background:#0b1a14;display:none;position:relative;overflow:hidden;border-radius:14px}
+.scr.on{display:block;animation:fi .35s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.scr>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.o{position:absolute;color:#fff;font-weight:800;text-align:center;line-height:1;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 1px 2px #000a}
+.hit{position:absolute;cursor:pointer}
+.heart{position:absolute;width:calc(var(--u)*26);height:calc(var(--u)*30);transform:translate(-50%,-90%);cursor:pointer;animation:pop .5s both;filter:drop-shadow(0 0 4px #ff9a2a)}
+@keyframes pop{from{transform:translate(-50%,-90%) scale(0)}to{transform:translate(-50%,-90%) scale(1)}}
+.bub{position:absolute;width:calc(var(--u)*196);background:#fcf4ec;border:1px solid #d6be8c;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);display:none;gap:calc(var(--u)*8);color:#2b1a08;z-index:5;box-shadow:0 4px 14px #0008}
+.bub img,.th{width:calc(var(--u)*56);height:calc(var(--u)*56);border-radius:calc(var(--u)*10);object-fit:cover;flex:none;background:linear-gradient(#e8c869,#b8892f)}
+.card{position:absolute;background:#fcf4ec;border-radius:calc(var(--u)*14);padding:calc(var(--u)*8);display:flex;gap:calc(var(--u)*10);color:#2b1a08;box-shadow:0 1px 3px #0003}
+select,textarea{font-family:inherit}
+textarea{position:absolute;background:transparent;border:0;outline:0;resize:none;color:#2b1a08;text-align:right;direction:rtl}
+select{position:absolute;opacity:0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#12261c;color:#f6d77a;border:1px solid #b8892f;padding:10px 18px;border-radius:20px;font-size:14px;display:none;z-index:9;max-width:90%}
+.list{position:absolute;overflow-y:auto;scrollbar-width:none}.list::-webkit-scrollbar{display:none}
+</style></head><body>
+<div id="app">
+<!-- 1 splash -->
+<div class="scr" id="s1" data-w="399" data-h="748"><img class="bg" data-src="b1.txt">
+ <div class="hit" style="left:calc(var(--u)*94);top:calc(var(--u)*673);width:calc(var(--u)*216);height:calc(var(--u)*55)" onclick="go('s2')"></div></div>
+<!-- 2 home -->
+<div class="scr" id="s2" data-w="408" data-h="748"><img class="bg" data-src="b2.txt">
+ <div class="o" id="c2a" style="left:calc(var(--u)*79.5);top:calc(var(--u)*166.5);font-size:calc(var(--u)*26)">0</div>
+ <div class="o" id="c2b" style="left:calc(var(--u)*207.5);top:calc(var(--u)*165);font-size:calc(var(--u)*26)">0</div>
+ <div class="o" id="c2c" style="left:calc(var(--u)*331.5);top:calc(var(--u)*166);font-size:calc(var(--u)*26)">0</div>
+ <div id="pins2"></div>
+ <div class="hit" style="left:calc(var(--u)*70);top:calc(var(--u)*170);width:calc(var(--u)*270);height:calc(var(--u)*400)" onclick="go('s4')"></div>
+ <div class="hit" style="left:calc(var(--u)*85);top:calc(var(--u)*587);width:calc(var(--u)*230);height:calc(var(--u)*68)" onclick="go('s3')"></div>
+ <div class="hit" style="left:calc(var(--u)*105);top:calc(var(--u)*662);width:calc(var(--u)*95);height:calc(var(--u)*80)" onclick="go('s6')"></div>
+<div class="hit" style="left:calc(var(--u)*205);top:calc(var(--u)*662);width:calc(var(--u)*100);height:calc(var(--u)*80)" onclick="go('s5')"></div>
+<div class="hit" style="left:calc(var(--u)*305);top:calc(var(--u)*662);width:calc(var(--u)*100);height:calc(var(--u)*80)" onclick="go('s4')"></div>
+</div>
+<!-- 3 write -->
+<div class="scr" id="s3" data-w="397" data-h="748"><img class="bg" data-src="b3.txt">
+ <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*15);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
+ <select id="prov" style="left:calc(var(--u)*20);top:calc(var(--u)*148);width:calc(var(--u)*212);height:calc(var(--u)*64)" onchange="provChange()"></select>
+ <div class="o" id="provName" style="right:calc(var(--u)*200);left:auto;transform:translate(0,-50%);top:calc(var(--u)*180);color:#2b1a08;font-size:calc(var(--u)*20);text-shadow:none">دمشق</div>
+ <img id="provImg" class="th" style="position:absolute;left:calc(var(--u)*245);top:calc(var(--u)*140);width:calc(var(--u)*122);height:calc(var(--u)*92);border-radius:calc(var(--u)*14)">
+ <textarea id="msg" maxlength="100" placeholder="اكتب رسالتك هنا" style="left:calc(var(--u)*30);top:calc(var(--u)*303);width:calc(var(--u)*330);height:calc(var(--u)*112);font-size:calc(var(--u)*17);line-height:1.8" oninput="cnt()"></textarea>
+ <div class="o" id="cnt" style="left:calc(var(--u)*24);top:calc(var(--u)*442);transform:translate(0,-50%);color:#2b2012;font-size:calc(var(--u)*15);text-shadow:none;direction:ltr">0 / 100</div>
+ <div class="hit" style="left:calc(var(--u)*20);top:calc(var(--u)*473);width:calc(var(--u)*357);height:calc(var(--u)*62)" onclick="send()"></div>
+ <div class="o" id="sendLbl" style="display:none"></div>
+ <div id="mineBox" style="display:none;position:absolute;left:calc(var(--u)*22);right:calc(var(--u)*22);top:calc(var(--u)*540);text-align:center;font-size:calc(var(--u)*13);color:#5a4020;font-weight:700">لقد أرسلت رسالتك. اضغط إرسال لتعديلها، أو <span onclick="delMine()" style="text-decoration:underline;color:#8a1c1c">احذفها</span></div>
+</div>
+<!-- 4 map -->
+<div class="scr" id="s4" data-w="412" data-h="539"><img class="bg" data-src="b4.txt">
+ <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*10);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
+ <div id="hearts"></div>
+ <div class="bub" id="bub"><img id="bImg"><div style="flex:1;min-width:0"><div id="bProv" style="font-weight:800;font-size:calc(var(--u)*15)"></div><div id="bTxt" style="font-size:calc(var(--u)*13);font-weight:500;margin-top:calc(var(--u)*5);line-height:1.5;word-break:break-word"></div></div></div>
+ <div class="o" id="cardT" style="left:calc(var(--u)*236);top:calc(var(--u)*409);color:#2b1a08;font-size:calc(var(--u)*14);text-shadow:none">عدد المهنئين في دمشق</div>
+ <div class="o" id="cardN" style="left:calc(var(--u)*226);top:calc(var(--u)*436);color:#111;font-size:calc(var(--u)*30);text-shadow:none">0</div>
+ <div class="hit" style="left:calc(var(--u)*84);top:calc(var(--u)*472);width:calc(var(--u)*246);height:calc(var(--u)*54)" onclick="go('s5')"></div>
+</div>
+<!-- 5 best -->
+<div class="scr" id="s5" data-w="387" data-h="539"><img class="bg" data-src="b5.txt">
+ <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*10);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
+ <div class="list" id="list5" style="left:calc(var(--u)*14);top:calc(var(--u)*70);width:calc(var(--u)*356);height:calc(var(--u)*396)"></div>
+ <div class="hit" style="left:calc(var(--u)*80);top:calc(var(--u)*478);width:calc(var(--u)*230);height:calc(var(--u)*52)" onclick="go('s3')"></div>
+</div>
+<!-- 6 stats -->
+<div class="scr" id="s6" data-w="401" data-h="539"><img class="bg" data-src="b6.txt">
+ <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*10);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
+ <div class="o" id="c6a" style="left:calc(var(--u)*106);top:calc(var(--u)*184);font-size:calc(var(--u)*28)">0</div>
+ <div class="o" id="c6b" style="left:calc(var(--u)*297);top:calc(var(--u)*184);font-size:calc(var(--u)*28)">0</div>
+ <div id="pod"></div>
+</div>
+</div><div id="toast"></div>
+<script>
+const API='https://mubarak-api.sweets-subhi.workers.dev';
+const PROV=['دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس','إدلب','درعا','السويداء','القنيطرة','دير الزور','الرقة','الحسكة'];
+const IMGN={'دمشق':'dam','حلب':'alp','حماة':'ham','إدلب':'idl','حمص':'hom'};const DATA={};
+const IMG=new Proxy({},{get:(_,p)=>DATA[IMGN[p]]});
+function loadImgs(){document.querySelectorAll('img[data-src]').forEach(i=>fetch(i.dataset.src).then(r=>r.text()).then(t=>{i.src=t.trim()}).catch(()=>{}));Object.values(IMGN).forEach(k=>fetch(k+'.txt').then(r=>r.text()).then(t=>{DATA[k]=t.trim();draw();if(cur=='s3')provChange()}).catch(()=>{}))}
+const MAP={'الحسكة':[365,92],'حلب':[135,140],'الرقة':[275,125],'إدلب':[105,175],'دير الزور':[355,200],'حماة':[150,215],'حمص':[190,235],'اللاذقية':[45,200],'طرطوس':[45,255],'دمشق':[59,344],'ريف دمشق':[110,330],'السويداء':[88,372],'درعا':[50,413],'القنيطرة':[30,375]};
+const PINS2={'الحسكة':[346,264],'حلب':[165,287],'الرقة':[266,295],'إدلب':[106,337],'دير الزور':[346,355],'اللاذقية':[85,395],'حمص':[215,389],'طرطوس':[95,456],'دمشق':[120,520],'درعا':[91,581],'السويداء':[168,581]};
+let dev=localStorage.getItem('mb_dev');if(!dev){dev=([...crypto.getRandomValues(new Uint8Array(20))].map(x=>x.toString(16).padStart(2,'0')).join(''));localStorage.setItem('mb_dev',dev)}
+let ST={messages:0,visitors:0,provinces:0,prov:{},mine:null},MSGS=[],cur='s1',selProv='دمشق';
+const $=id=>document.getElementById(id);
+const fmt=n=>(+n).toLocaleString('en-US');
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3000)}
+function fit(){document.querySelectorAll('.scr').forEach(s=>{const w=+s.dataset.w,h=+s.dataset.h;const k=Math.min(innerWidth/w,innerHeight/h,1.6);s.style.width=w*k+'px';s.style.height=h*k+'px';s.style.setProperty('--u',k+'px')})}
+addEventListener('resize',fit);
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');cur=id;if(id=='s3')initWrite();if(id=='s2'||id=='s6'||id=='s4'||id=='s5')refresh()}
+async function api(p,o){const r=await fetch(API+p,o);return r.json()}
+async function refresh(){
+ try{const [s,m]=await Promise.all([api('/api/state?dev='+dev),api('/api/messages?limit=200')]);ST=s;MSGS=m.items;draw()}catch(e){}}
+function ago(ts){const m=Math.max(1,Math.floor((Date.now()-ts)/60000));
+ if(m<2)return'منذ دقيقة';if(m==2)return'منذ دقيقتين';if(m<11)return'منذ '+m+' دقائق';if(m<60)return'منذ '+m+' دقيقة';
+ const h=Math.floor(m/60);if(h==1)return'منذ ساعة';if(h==2)return'منذ ساعتين';if(h<11)return'منذ '+h+' ساعات';if(h<24)return'منذ '+h+' ساعة';
+ const d=Math.floor(h/24);if(d==1)return'منذ يوم';if(d==2)return'منذ يومين';if(d<11)return'منذ '+d+' أيام';return'منذ '+d+' يوم'}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEART='<svg viewBox="0 0 26 30"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#e5322d" stroke="#fff" stroke-width="2"/></svg>';
+const HSM='<svg width="16" height="16" viewBox="0 0 26 30" style="vertical-align:-2px"><path d="M13 29C13 29 2 19 2 11.5A6.5 6.5 0 0 1 13 7a6.5 6.5 0 0 1 11 4.5C24 19 13 29 13 29Z" fill="#e5322d"/></svg>';
+function thumb(p,c){return IMG[p]?`<img class="${c||'th'}" src="${IMG[p]}">`:`<div class="${c||'th'}"></div>`}
+function draw(){
+ $('c2a').textContent=fmt(ST.visitors);$('c2b').textContent=fmt(ST.provinces);$('c2c').textContent=fmt(ST.messages);
+ $('c6a').textContent=fmt(ST.visitors);$('c6b').textContent=fmt(ST.messages);
+  let h='';for(const p in PINS2){const [x,y]=PINS2[p];h+=`<div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*${y});font-size:calc(var(--u)*17)">${fmt(ST.prov[p]||0)}</div>`}$('pins2').innerHTML=h;
+ // map hearts
+ h='';MSGS.slice(0,80).forEach(m=>{const c=MAP[m.province];if(!c)return;const a=(m.id*2654435761%360)*Math.PI/180,r=(m.id*40503%26)+4;const x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r*.8;
+  h+=`<div class="heart" style="left:calc(var(--u)*${x.toFixed(1)});top:calc(var(--u)*${y.toFixed(1)})" onclick="showB(${m.id},${x.toFixed(1)},${y.toFixed(1)})">${HEART}</div>`});$('hearts').innerHTML=h;
+ $('cardT').textContent='عدد المهنئين في '+selProv;$('cardN').textContent=fmt(ST.prov[selProv]||0);
+ // best list
+ $('list5').innerHTML=MSGS.length?MSGS.map(m=>`<div class="card" style="position:relative;margin-bottom:calc(var(--u)*8);min-height:calc(var(--u)*96)">${thumb(m.province,'th').replace('class="th"','class="th" style="width:calc(var(--u)*72);height:calc(var(--u)*78)"')}<div style="flex:1;min-width:0;display:flex;flex-direction:column"><div style="font-weight:800;font-size:calc(var(--u)*14)">من ${esc(m.province)}</div><div style="font-size:calc(var(--u)*14);margin-top:calc(var(--u)*6);font-weight:500;line-height:1.5;word-break:break-word">${esc(m.text)} ${HSM}</div><div style="font-size:calc(var(--u)*11);color:#777;margin-top:auto;font-weight:500">${ago(m.ts)}</div></div></div>`).join(''):`<div style="text-align:center;padding-top:calc(var(--u)*90);color:#6b5a38;font-weight:700;font-size:calc(var(--u)*17);line-height:2">لا توجد رسائل بعد<br><span style="font-size:calc(var(--u)*13);font-weight:500">كن أول من يكتب تهنئة لسورية</span></div>`;
+ // podium
+ const top=Object.entries(ST.prov).sort((a,b)=>b[1]-a[1]).slice(0,3);const cx=[75,197,322];
+ h='';[0,1,2].forEach(i=>{const t=top[i],x=cx[i];if(!t){h+=`<div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*372);font-size:calc(var(--u)*18)">—</div><div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*402);font-size:calc(var(--u)*22)">0</div>`;return}
+  h+=(IMG[t[0]]?`<img src="${IMG[t[0]]}" style="position:absolute;left:calc(var(--u)*${x-34});top:calc(var(--u)*312);width:calc(var(--u)*68);height:calc(var(--u)*54);border-radius:calc(var(--u)*8);object-fit:cover">`:`<div style="position:absolute;left:calc(var(--u)*${x-34});top:calc(var(--u)*312);width:calc(var(--u)*68);height:calc(var(--u)*54);border-radius:calc(var(--u)*8);background:linear-gradient(#e8c869,#8a6a22)"></div>`)+
+  `<div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*377);font-size:calc(var(--u)*16)">${esc(t[0])}</div><div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*402);font-size:calc(var(--u)*22)">${fmt(t[1])}</div>`});$('pod').innerHTML=h}
+function showB(id,x,y){const m=MSGS.find(q=>q.id==id);if(!m)return;selProv=m.province;$('cardT').textContent='عدد المهنئين في '+selProv;$('cardN').textContent=fmt(ST.prov[selProv]||0);
+ const b=$('bub');b.style.display='flex';$('bProv').textContent=m.province;$('bTxt').textContent=m.text;
+ const im=$('bImg');if(IMG[m.province]){im.src=IMG[m.province];im.style.visibility='visible'}else im.style.visibility='hidden';
+ const k=parseFloat($('s4').style.getPropertyValue('--u'));const W=196;let l=Math.min(Math.max(x-W/2,8),412-W-8),t=Math.max(y-100,64);b.style.left=l*k+'px';b.style.top=t*k+'px'}
+$('s4').addEventListener('click',e=>{if(!e.target.closest('.heart')&&!e.target.closest('.bub'))$('bub').style.display='none'});
+// write
+function cnt(){$('cnt').textContent=$('msg').value.length+' / 100'}
+function provChange(){const p=$('prov').value;$('provName').textContent=p;setImg(p)}
+function setImg(p){const i=$('provImg');if(IMG[p]){i.src=IMG[p];i.style.visibility='visible'}else{i.removeAttribute('src');i.style.visibility='visible';i.style.background='linear-gradient(135deg,#e8c869,#8a6a22)'}}
+  function initWrite(){const s=$('prov');if(!s.options.length)s.innerHTML=PROV.map(p=>`<option>${p}</option>`).join('');
+ if(ST.mine){s.value=ST.mine.province;$('msg').value=ST.mine.text;$('mineBox').style.display='block'}else{$('mineBox').style.display='none'}provChange();cnt()}
+async function send(){const text=$('msg').value.trim(),province=$('prov').value;if(text.length<2)return toast('اكتب رسالتك أولاً');
+ try{const r=await api('/api/message',{method:ST.mine?'PUT':'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev,province,text})});
+  if(r.ok){toast(ST.mine?'تم تعديل رسالتك':'وصلت رسالتك، شكراً لك');selProv=province;await refresh();go('s4')}
+  else if(r.error=='limit')toast('تم الوصول للحد اليومي من هذه الشبكة');else if(r.error=='exists')toast('أرسلت رسالتك من قبل');else toast('تعذر الإرسال، حاول مرة أخرى')}catch(e){toast('لا يوجد اتصال')}}
+async function delMine(){if(!confirm('حذف رسالتك؟'))return;await api('/api/message',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({dev})});$('msg').value='';toast('تم حذف رسالتك');await refresh();initWrite()}
+fit();loadImgs();api('/api/hello',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev})}).catch(()=>{});refresh();go('s1');
+</script></body></html>
