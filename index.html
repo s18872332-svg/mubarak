@@ -1,6 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b1a14"><title>مبارك يا بلدي</title>
+<script src="map.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -25,10 +26,10 @@ select{position:absolute;opacity:0}
 </style></head><body>
 <div id="app">
 <!-- 1 splash -->
-<div class="scr" id="s1" data-w="399" data-h="748"><img class="bg" data-src="b1.txt">
+<div class="scr" id="s1" data-w="399" data-h="748"><img class="bg" data-k="b1">
  <div class="hit" style="left:calc(var(--u)*94);top:calc(var(--u)*673);width:calc(var(--u)*216);height:calc(var(--u)*55)" onclick="go('s2')"></div></div>
 <!-- 2 home -->
-<div class="scr" id="s2" data-w="408" data-h="748"><img class="bg" data-src="b2.txt">
+<div class="scr" id="s2" data-w="408" data-h="748"><img class="bg" data-k="b2">
  <div class="o" id="c2a" style="left:calc(var(--u)*79.5);top:calc(var(--u)*166.5);font-size:calc(var(--u)*26)">0</div>
  <div class="o" id="c2b" style="left:calc(var(--u)*207.5);top:calc(var(--u)*165);font-size:calc(var(--u)*26)">0</div>
  <div class="o" id="c2c" style="left:calc(var(--u)*331.5);top:calc(var(--u)*166);font-size:calc(var(--u)*26)">0</div>
@@ -36,11 +37,11 @@ select{position:absolute;opacity:0}
  <div class="hit" style="left:calc(var(--u)*70);top:calc(var(--u)*170);width:calc(var(--u)*270);height:calc(var(--u)*400)" onclick="go('s4')"></div>
  <div class="hit" style="left:calc(var(--u)*85);top:calc(var(--u)*587);width:calc(var(--u)*230);height:calc(var(--u)*68)" onclick="go('s3')"></div>
  <div class="hit" style="left:calc(var(--u)*105);top:calc(var(--u)*662);width:calc(var(--u)*95);height:calc(var(--u)*80)" onclick="go('s6')"></div>
-<div class="hit" style="left:calc(var(--u)*205);top:calc(var(--u)*662);width:calc(var(--u)*100);height:calc(var(--u)*80)" onclick="go('s5')"></div>
-<div class="hit" style="left:calc(var(--u)*305);top:calc(var(--u)*662);width:calc(var(--u)*100);height:calc(var(--u)*80)" onclick="go('s4')"></div>
+ <div class="hit" style="left:calc(var(--u)*205);top:calc(var(--u)*662);width:calc(var(--u)*100);height:calc(var(--u)*80)" onclick="go('s5')"></div>
+ <div class="hit" style="left:calc(var(--u)*305);top:calc(var(--u)*662);width:calc(var(--u)*100);height:calc(var(--u)*80)" onclick="go('s4')"></div>
 </div>
 <!-- 3 write -->
-<div class="scr" id="s3" data-w="397" data-h="748"><img class="bg" data-src="b3.txt">
+<div class="scr" id="s3" data-w="397" data-h="748"><img class="bg" data-k="b3">
  <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*15);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
  <select id="prov" style="left:calc(var(--u)*20);top:calc(var(--u)*148);width:calc(var(--u)*212);height:calc(var(--u)*64)" onchange="provChange()"></select>
  <div class="o" id="provName" style="right:calc(var(--u)*200);left:auto;transform:translate(0,-50%);top:calc(var(--u)*180);color:#2b1a08;font-size:calc(var(--u)*20);text-shadow:none">دمشق</div>
@@ -52,7 +53,7 @@ select{position:absolute;opacity:0}
  <div id="mineBox" style="display:none;position:absolute;left:calc(var(--u)*22);right:calc(var(--u)*22);top:calc(var(--u)*540);text-align:center;font-size:calc(var(--u)*13);color:#5a4020;font-weight:700">لقد أرسلت رسالتك. اضغط إرسال لتعديلها، أو <span onclick="delMine()" style="text-decoration:underline;color:#8a1c1c">احذفها</span></div>
 </div>
 <!-- 4 map -->
-<div class="scr" id="s4" data-w="412" data-h="539"><img class="bg" data-src="b4.txt">
+<div class="scr" id="s4" data-w="412" data-h="539"><img class="bg" data-k="b4">
  <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*10);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
  <div id="hearts"></div>
  <div class="bub" id="bub"><img id="bImg"><div style="flex:1;min-width:0"><div id="bProv" style="font-weight:800;font-size:calc(var(--u)*15)"></div><div id="bTxt" style="font-size:calc(var(--u)*13);font-weight:500;margin-top:calc(var(--u)*5);line-height:1.5;word-break:break-word"></div></div></div>
@@ -61,13 +62,13 @@ select{position:absolute;opacity:0}
  <div class="hit" style="left:calc(var(--u)*84);top:calc(var(--u)*472);width:calc(var(--u)*246);height:calc(var(--u)*54)" onclick="go('s5')"></div>
 </div>
 <!-- 5 best -->
-<div class="scr" id="s5" data-w="387" data-h="539"><img class="bg" data-src="b5.txt">
+<div class="scr" id="s5" data-w="387" data-h="539"><img class="bg" data-k="b5">
  <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*10);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
  <div class="list" id="list5" style="left:calc(var(--u)*14);top:calc(var(--u)*70);width:calc(var(--u)*356);height:calc(var(--u)*396)"></div>
  <div class="hit" style="left:calc(var(--u)*80);top:calc(var(--u)*478);width:calc(var(--u)*230);height:calc(var(--u)*52)" onclick="go('s3')"></div>
 </div>
 <!-- 6 stats -->
-<div class="scr" id="s6" data-w="401" data-h="539"><img class="bg" data-src="b6.txt">
+<div class="scr" id="s6" data-w="401" data-h="539"><img class="bg" data-k="b6">
  <div class="hit" style="left:calc(var(--u)*10);top:calc(var(--u)*10);width:calc(var(--u)*60);height:calc(var(--u)*50)" onclick="go('s2')"></div>
  <div class="o" id="c6a" style="left:calc(var(--u)*106);top:calc(var(--u)*184);font-size:calc(var(--u)*28)">0</div>
  <div class="o" id="c6b" style="left:calc(var(--u)*297);top:calc(var(--u)*184);font-size:calc(var(--u)*28)">0</div>
@@ -77,9 +78,9 @@ select{position:absolute;opacity:0}
 <script>
 const API='https://mubarak-api.sweets-subhi.workers.dev';
 const PROV=['دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس','إدلب','درعا','السويداء','القنيطرة','دير الزور','الرقة','الحسكة'];
-const IMGN={'دمشق':'dam','حلب':'alp','حماة':'ham','إدلب':'idl','حمص':'hom'};const DATA={};
-const IMG=new Proxy({},{get:(_,p)=>DATA[IMGN[p]]});
-function loadImgs(){document.querySelectorAll('img[data-src]').forEach(i=>fetch(i.dataset.src).then(r=>r.text()).then(t=>{i.src=t.trim()}).catch(()=>{}));Object.values(IMGN).forEach(k=>fetch(k+'.txt').then(r=>r.text()).then(t=>{DATA[k]=t.trim();draw();if(cur=='s3')provChange()}).catch(()=>{}))}
+const IMGN={'دمشق':'dam','حلب':'alp','حماة':'ham','إدلب':'idl','حمص':'hom'};const MP=window.MAP||{};const fu=k=>MP[k]||k+'.jpg';
+const IMG=new Proxy({},{get:(_,p)=>IMGN[p]&&fu(IMGN[p])});
+function loadImgs(){document.querySelectorAll('img[data-k]').forEach(i=>{i.src=fu(i.dataset.k)})}
 const MAP={'الحسكة':[365,92],'حلب':[135,140],'الرقة':[275,125],'إدلب':[105,175],'دير الزور':[355,200],'حماة':[150,215],'حمص':[190,235],'اللاذقية':[45,200],'طرطوس':[45,255],'دمشق':[59,344],'ريف دمشق':[110,330],'السويداء':[88,372],'درعا':[50,413],'القنيطرة':[30,375]};
 const PINS2={'الحسكة':[346,264],'حلب':[165,287],'الرقة':[266,295],'إدلب':[106,337],'دير الزور':[346,355],'اللاذقية':[85,395],'حمص':[215,389],'طرطوس':[95,456],'دمشق':[120,520],'درعا':[91,581],'السويداء':[168,581]};
 let dev=localStorage.getItem('mb_dev');if(!dev){dev=([...crypto.getRandomValues(new Uint8Array(20))].map(x=>x.toString(16).padStart(2,'0')).join(''));localStorage.setItem('mb_dev',dev)}
@@ -104,7 +105,7 @@ function thumb(p,c){return IMG[p]?`<img class="${c||'th'}" src="${IMG[p]}">`:`<d
 function draw(){
  $('c2a').textContent=fmt(ST.visitors);$('c2b').textContent=fmt(ST.provinces);$('c2c').textContent=fmt(ST.messages);
  $('c6a').textContent=fmt(ST.visitors);$('c6b').textContent=fmt(ST.messages);
-  let h='';for(const p in PINS2){const [x,y]=PINS2[p];h+=`<div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*${y});font-size:calc(var(--u)*17)">${fmt(ST.prov[p]||0)}</div>`}$('pins2').innerHTML=h;
+ let h='';for(const p in PINS2){const [x,y]=PINS2[p];h+=`<div class="o" style="left:calc(var(--u)*${x});top:calc(var(--u)*${y});font-size:calc(var(--u)*17)">${fmt(ST.prov[p]||0)}</div>`}$('pins2').innerHTML=h;
  // map hearts
  h='';MSGS.slice(0,80).forEach(m=>{const c=MAP[m.province];if(!c)return;const a=(m.id*2654435761%360)*Math.PI/180,r=(m.id*40503%26)+4;const x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r*.8;
   h+=`<div class="heart" style="left:calc(var(--u)*${x.toFixed(1)});top:calc(var(--u)*${y.toFixed(1)})" onclick="showB(${m.id},${x.toFixed(1)},${y.toFixed(1)})">${HEART}</div>`});$('hearts').innerHTML=h;
@@ -125,8 +126,8 @@ $('s4').addEventListener('click',e=>{if(!e.target.closest('.heart')&&!e.target.c
 function cnt(){$('cnt').textContent=$('msg').value.length+' / 100'}
 function provChange(){const p=$('prov').value;$('provName').textContent=p;setImg(p)}
 function setImg(p){const i=$('provImg');if(IMG[p]){i.src=IMG[p];i.style.visibility='visible'}else{i.removeAttribute('src');i.style.visibility='visible';i.style.background='linear-gradient(135deg,#e8c869,#8a6a22)'}}
-  function initWrite(){const s=$('prov');if(!s.options.length)s.innerHTML=PROV.map(p=>`<option>${p}</option>`).join('');
- if(ST.mine){s.value=ST.mine.province;$('msg').value=ST.mine.text;$('mineBox').style.display='block'}else{$('mineBox').style.display='none'}provChange();cnt()}
+function initWrite(){const s=$('prov');if(!s.options.length)s.innerHTML=PROV.map(p=>`<option>${p}</option>`).join('');
+                     if(ST.mine){s.value=ST.mine.province;$('msg').value=ST.mine.text;$('mineBox').style.display='block'}else{$('mineBox').style.display='none'}provChange();cnt()}
 async function send(){const text=$('msg').value.trim(),province=$('prov').value;if(text.length<2)return toast('اكتب رسالتك أولاً');
  try{const r=await api('/api/message',{method:ST.mine?'PUT':'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev,province,text})});
   if(r.ok){toast(ST.mine?'تم تعديل رسالتك':'وصلت رسالتك، شكراً لك');selProv=province;await refresh();go('s4')}
