@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة الرسائل</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0b1a14;color:#fff;margin:0;padding:16px}h1{color:#f6d77a;font-size:20px}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #b8892f;width:100%;margin:6px 0}input{background:#12261c;color:#fff}button{background:linear-gradient(#f6d77a,#c9972f);color:#3a2605;font-weight:700}
+.m{background:#fcf4ec;color:#2b1a08;border-radius:12px;padding:12px;margin:10px 0}.m b{display:block}.m small{color:#777}.m button{background:#8a1c1c;color:#fff;border:0;width:auto;padding:8px 16px;margin-top:8px}</style></head><body>
+<h1>إدارة الرسائل</h1><div id="login"><input id="k" type="password" placeholder="كلمة السر"><button onclick="load()">دخول</button></div><div id="n"></div><div id="l"></div>
+<script>const API='https://mubarak-api.sweets-subhi.workers.dev';let K='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){K=document.getElementById('k').value||K;const r=await fetch(API+'/api/admin/list',{headers:{'x-admin':K}});if(r.status==401){alert('كلمة السر خطأ');return}
+const j=await r.json();document.getElementById('login').style.display='none';document.getElementById('n').textContent='عدد الرسائل: '+j.items.length;
+document.getElementById('l').innerHTML=j.items.map(m=>`<div class="m"><b>من ${esc(m.province)}</b>${esc(m.text)}<br><small>${new Date(m.ts).toLocaleString('ar')}</small><br><button onclick="del(${m.id})">حذف</button></div>`).join('')}
+async function del(id){if(!confirm('حذف هذه الرسالة؟'))return;await fetch(API+'/api/admin/delete',{method:'POST',headers:{'x-admin':K,'content-type':'application/json'},body:JSON.stringify({id})});load()}</script></body></html>
